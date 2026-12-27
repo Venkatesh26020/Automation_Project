@@ -16,10 +16,11 @@ export class Login{
         await this.page.goto('https://www.saucedemo.com/')
     }
     async login(username:string,password:string){
-        await this.username.getByPlaceholder('Username').fill(username);
-        await this.password.getByPlaceholder('Password').fill(password);
-        await this.LoginButton.getByRole('button',{name:'Login'}).click();
+        await this.username.fill(username);
+        await this.password.fill(password);
+        await this.LoginButton.click();
         await expect(this.page).toHaveURL('https://www.saucedemo.com/inventory.html');
+        await this.page.screenshot({path:'screenshot.png',fullPage:true})
     }
 }
 export const test=base.extend<{LoginPage:Page}>({
