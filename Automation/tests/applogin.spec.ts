@@ -1,6 +1,10 @@
-import {expect, test} from '@playwright/test';
-import { Login } from '../Fixtures/login_fixtures';
-import { Logincases } from '../pages/logintest';
+import Playwright = require('@playwright/test');
+import LoginFixtures = require('../Fixtures/login_fixtures');
+import LoginTest = require('../pages/logintest');
+
+const {expect, test} = Playwright;
+const {Login} = LoginFixtures;
+const Logincases = LoginTest;
 
 test('login @smoke',async({page})=>{
     const newlogin =new Login(page);

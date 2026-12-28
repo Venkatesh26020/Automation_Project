@@ -1,7 +1,7 @@
-import { Page ,Locator,expect} from "@playwright/test";
-import { Login } from "../Fixtures/login_fixtures";
+import type { Page, Locator } from "@playwright/test";
+import fixtures = require("../Fixtures/login_fixtures");
 
-export class Logincases extends Login {
+class Logincases extends fixtures.Login {
     readonly page:Page;
     readonly username:Locator;
     readonly password:Locator;
@@ -24,3 +24,5 @@ export class Logincases extends Login {
     }
 
 }
+
+export = Logincases;
