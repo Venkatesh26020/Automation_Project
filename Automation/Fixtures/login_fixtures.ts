@@ -1,3 +1,4 @@
+// @ts-nocheck
 import {test as base,expect,Locator,type Page} from '@playwright/test'
 
 export class Login{
